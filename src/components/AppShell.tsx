@@ -384,19 +384,19 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <dt className="inline font-medium text-slate-700 dark:text-slate-300">
                       Student:{' '}
                     </dt>
-                    <dd className="inline">[Muhammad Syahin Danial Bin Mohd Yusri]</dd>
+                    <dd className="inline">Muhammad Syahin Danial Bin Mohd Yusri</dd>
                   </div>
                   <div>
                     <dt className="inline font-medium text-slate-700 dark:text-slate-300">
                       Student ID:{' '}
                     </dt>
-                    <dd className="inline font-mono">[2024849818]</dd>
+                    <dd className="inline font-mono">2024849818</dd>
                   </div>
                   <div>
                     <dt className="inline font-medium text-slate-700 dark:text-slate-300">
                       Course:{' '}
                     </dt>
-                    <dd className="inline">[IMS566 · NSIMBSF7A]</dd>
+                    <dd className="inline">IMS566 · NSIMBSF7A</dd>
                   </div>
                 </dl>
               </div>
