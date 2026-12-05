@@ -1,9 +1,10 @@
 # Scholaris — Student Academic Portal
 
-> **Course:** [Course Code & Name — e.g., IMS566 Advanced Web Design Development and Content Management]  
-> **Student Name:** [Your Full Name]  
-> **Student ID:** [Your Student ID]  
-> **Academic Session:** [Semester / Year]
+> **Course:** [ IMS566 Advanced Web Design Development and Content Management]  
+> **Student Name:** [Muhammad Syahin Danial Bin Mohd Yusri]  
+> **Student ID:** [ 2024849818]  
+> **Academic Session:** [ 7 / 2026/2027]
+> **Live Link:**[ https://www.google.com/url?sa=E&q=https%3A%2F%2Fsyahindanial1004.github.io%2FScholaris%2F]
 
 ---
 
@@ -47,7 +48,7 @@
 1. Open the application in **Google Chrome** (or any modern browser).
 2. On the **Sign In** tab, enter either demo account:
    - **Primary Student:**
-     - **Student ID:** `2024100881` *(or Email: `amina.rahman@scholaris.edu`)*
+     - **Student ID:** `2024849818` *(or Email: `muhammad.syahin@scholaris.edu`)*
      - **Password:** `ims566demo`
    - **Secondary Student:**
      - **Student ID:** `2024100992` *(or Email: `daniel.hakim@scholaris.edu`)*

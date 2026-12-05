@@ -54,7 +54,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
   const handleFillDemo = () => {
     setMode('login');
-    setIdentifier('2024100881');
+    setIdentifier('2024849818');
     setLoginPassword('ims566demo');
     setFieldErrors({});
     setAuthAlert(null);
@@ -252,7 +252,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     autoComplete="username"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="e.g. 2024100881 or amina.rahman@scholaris.edu"
+                    placeholder="e.g. 2024849818 or muhammad.syahin@scholaris.edu"
                     aria-invalid={Boolean(fieldErrors.identifier)}
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 transition-colors ${
                       fieldErrors.identifier ? 'border-red-400' : 'border-slate-300'
@@ -480,7 +480,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <span>Demo Credentials</span>
                 </div>
                 <p className="text-xs font-mono text-slate-600 tabular-nums">
-                  ID: 2024100881 <span aria-hidden="true">·</span> Pass: ims566demo
+                  ID: 2024849818 <span aria-hidden="true">·</span> Pass: ims566demo
                 </p>
               </div>
               <button
