@@ -102,7 +102,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
   const renderStatusLabel = (status: AssessmentStatus) => {
     if (status === 'Graded') {
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>Graded</span>
         </span>
@@ -110,14 +110,14 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
     }
     if (status === 'Submitted') {
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-400">
           <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>Submitted</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
         <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>Pending</span>
       </span>
@@ -127,17 +127,17 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             Assessments &amp; Deadlines
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Track assignment submissions, lab deadlines, exam weights, and recorded marks.
           </p>
         </div>
 
-        <div className="text-xs text-slate-600 font-mono tabular-nums whitespace-nowrap">
+        <div className="text-xs text-slate-600 dark:text-slate-400 font-mono tabular-nums whitespace-nowrap">
           {filtered.length} shown <span aria-hidden="true">·</span>{' '}
           {assessments.filter((a) => a.status === 'Pending').length} pending
         </div>
@@ -151,7 +151,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
               Search assessments
             </label>
             <Search
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+              className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
             />
             <input
@@ -160,12 +160,12 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, course, or type..."
-              className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+              className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
             />
           </div>
 
           <div
-            className="inline-flex items-center p-1 bg-[#F3F5F9] border border-slate-200 rounded-lg overflow-x-auto self-start"
+            className="inline-flex items-center p-1 bg-[#F3F5F9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto self-start"
             role="group"
             aria-label="Filter by assessment status"
           >
@@ -176,8 +176,8 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   statusFilter === st
-                    ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {st}
@@ -187,7 +187,10 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
         </div>
 
         <div className="flex items-center gap-2 self-start lg:self-auto">
-          <label htmlFor="assessment-sort" className="text-xs text-slate-600 whitespace-nowrap">
+          <label
+            htmlFor="assessment-sort"
+            className="text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap"
+          >
             Sort by:
           </label>
           <select
@@ -196,7 +199,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
             onChange={(e) =>
               setSortBy(e.target.value as 'dueDate' | 'weightPct' | 'priority')
             }
-            className="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+            className="px-3 py-2 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
           >
             <option value="dueDate">Due Date (Earliest)</option>
             <option value="weightPct">Weight % (Highest)</option>
@@ -207,8 +210,8 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
 
       {/* Assessments Table */}
       {filtered.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-          <p className="text-sm font-medium text-slate-900">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center">
+          <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
             No assessments found matching your filter.
           </p>
           <button
@@ -217,17 +220,17 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
               setQuery('');
               setStatusFilter('All');
             }}
-            className="mt-4 px-4 py-2 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
+            className="mt-4 px-4 py-2 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-950 rounded-lg transition-colors"
           >
             Show All Assessments
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F3F5F9] border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <tr className="bg-[#F3F5F9] dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
                   <th className="py-3 px-4">Course</th>
                   <th className="py-3 px-4">Assessment Title</th>
                   <th className="py-3 px-4">Due Date</th>
@@ -237,25 +240,30 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
                 {filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/90 transition-colors">
-                    <td className="py-3 px-4 font-mono text-xs font-semibold text-indigo-700 whitespace-nowrap">
+                  <tr
+                    key={item.id}
+                    className="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors"
+                  >
+                    <td className="py-3 px-4 font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">
                       {item.courseCode}
                     </td>
                     <td className="py-3 px-4">
-                      <p className="font-medium text-slate-900">{item.title}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-slate-900 dark:text-slate-100">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {item.type} <span aria-hidden="true">·</span> {item.priority} Priority
                       </p>
                     </td>
-                    <td className="py-3 px-4 font-mono text-xs tabular-nums text-slate-700 whitespace-nowrap">
+                    <td className="py-3 px-4 font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {item.dueDate}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {item.weightPct}%
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-slate-100">
                       {item.score !== null ? `${item.score}/${item.maxScore}` : '—'}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
@@ -263,15 +271,17 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
                       {item.status === 'Graded' ? (
-                        <span className="text-xs text-slate-400">Finalized</span>
+                        <span className="text-xs text-slate-400 dark:text-slate-500">
+                          Finalized
+                        </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => onToggleStatus(item.id)}
                           className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
                             item.status === 'Pending'
-                              ? 'text-indigo-700 bg-indigo-50 border-indigo-200 hover:bg-indigo-100'
-                              : 'text-slate-700 bg-[#F3F5F9] border-slate-200 hover:bg-slate-200/70'
+                              ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-950'
+                              : 'text-slate-700 dark:text-slate-200 bg-[#F3F5F9] dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700'
                           }`}
                         >
                           {item.status === 'Pending' ? 'Mark Submitted' : 'Reopen'}
@@ -289,16 +299,16 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
       {/* Add Assessment Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-slate-950/75"
           role="dialog"
           aria-modal="true"
           aria-labelledby="add-assessment-title"
         >
-          <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-6 shadow-lg">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3.5 mb-4">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5 mb-4">
               <h2
                 id="add-assessment-title"
-                className="font-display text-lg font-semibold text-slate-900"
+                className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100"
               >
                 Log New Assessment
               </h2>
@@ -309,7 +319,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   onSetModalOpen(false);
                 }}
                 aria-label="Close modal"
-                className="p-1.5 text-slate-500 hover:bg-slate-100 rounded-lg"
+                className="p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -318,7 +328,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
             {formError && (
               <div
                 role="alert"
-                className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2"
+                className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-800 dark:text-red-300 text-xs flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{formError}</span>
@@ -329,7 +339,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
               <div>
                 <label
                   htmlFor="new-asg-title"
-                  className="block text-xs font-medium text-slate-800 mb-1"
+                  className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                 >
                   Assessment Title
                 </label>
@@ -339,7 +349,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Lab 5: Responsive CSS Grid Layout"
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                  className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                 />
               </div>
 
@@ -347,7 +357,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                 <div>
                   <label
                     htmlFor="new-asg-course"
-                    className="block text-xs font-medium text-slate-800 mb-1"
+                    className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                   >
                     Course
                   </label>
@@ -355,7 +365,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     id="new-asg-course"
                     value={newCourseCode}
                     onChange={(e) => setNewCourseCode(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                   >
                     {currentCourses.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -368,7 +378,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                 <div>
                   <label
                     htmlFor="new-asg-type"
-                    className="block text-xs font-medium text-slate-800 mb-1"
+                    className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                   >
                     Type
                   </label>
@@ -376,7 +386,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     id="new-asg-type"
                     value={newType}
                     onChange={(e) => setNewType(e.target.value as AssessmentType)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                   >
                     <option value="Assignment">Assignment</option>
                     <option value="Lab">Lab</option>
@@ -390,7 +400,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                 <div>
                   <label
                     htmlFor="new-asg-date"
-                    className="block text-xs font-medium text-slate-800 mb-1"
+                    className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                   >
                     Due Date
                   </label>
@@ -399,14 +409,14 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     type="date"
                     value={newDueDate}
                     onChange={(e) => setNewDueDate(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs font-mono bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                    className="w-full px-2.5 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="new-asg-weight"
-                    className="block text-xs font-medium text-slate-800 mb-1"
+                    className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                   >
                     Weight (%)
                   </label>
@@ -417,14 +427,14 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     max="100"
                     value={newWeight}
                     onChange={(e) => setNewWeight(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                    className="w-full px-3 py-2 text-sm font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="new-asg-priority"
-                    className="block text-xs font-medium text-slate-800 mb-1"
+                    className="block text-xs font-medium text-slate-800 dark:text-slate-200 mb-1"
                   >
                     Priority
                   </label>
@@ -434,7 +444,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     onChange={(e) =>
                       setNewPriority(e.target.value as AssessmentPriority)
                     }
-                    className="w-full px-2.5 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                    className="w-full px-2.5 py-2 text-sm bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700 dark:focus:border-indigo-500"
                   >
                     <option value="High">High</option>
                     <option value="Medium">Medium</option>
@@ -450,13 +460,13 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     setFormError(null);
                     onSetModalOpen(false);
                   }}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-[#F3F5F9] hover:bg-slate-200 rounded-lg transition-colors"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-[#F3F5F9] dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg transition-colors"
+                  className="px-4 py-2 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-lg transition-colors"
                 >
                   Save Assessment
                 </button>

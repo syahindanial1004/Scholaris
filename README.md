@@ -3,7 +3,7 @@
 > **Course:** [ IMS566 Advanced Web Design Development and Content Management]  
 > **Student Name:** [Muhammad Syahin Danial Bin Mohd Yusri]  
 > **Student ID:** [ 2024849818]  
-> **Academic Session:** [ 7 / 2026/2027]
+> **Academic Session:** [ 5 / 2026/2027]
 > **Live Link:**[ https://www.google.com/url?sa=E&q=https%3A%2F%2Fsyahindanial1004.github.io%2FScholaris%2F]
 
 ---

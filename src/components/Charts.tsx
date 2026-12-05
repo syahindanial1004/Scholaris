@@ -13,6 +13,7 @@ import {
   Tooltip,
 } from 'chart.js';
 import {Course, SemesterRecord} from '../types/academic';
+import {ThemeMode} from '../utils/theme';
 
 // Register required Chart.js components once
 Chart.register(
@@ -30,13 +31,17 @@ Chart.register(
 
 interface GpaTrendChartProps {
   semesters: SemesterRecord[];
+  theme?: ThemeMode;
 }
 
 /**
  * Chart.js Line & Area Visualization:
  * Compares Semester GPA against Cumulative CGPA across academic terms.
  */
-export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
+export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({
+  semesters,
+  theme = 'light',
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const chartRef = useRef<Chart | null>(null);
 
@@ -51,6 +56,18 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isDark = theme === 'dark';
+    const primaryLine = isDark ? '#818CF8' : '#4338CA';
+    const primaryFill = isDark
+      ? 'rgba(129, 140, 248, 0.14)'
+      : 'rgba(67, 56, 202, 0.08)';
+    const secondaryLine = isDark ? '#94A3B8' : '#64748B';
+    const pointBorder = isDark ? '#0F172A' : '#FFFFFF';
+    const legendColor = isDark ? '#CBD5E1' : '#475569';
+    const tickColor = isDark ? '#94A3B8' : '#64748B';
+    const gridColor = isDark ? '#1E293B' : '#E2E8F0';
+    const tooltipBg = isDark ? '#1E293B' : '#0F172A';
+
     chartRef.current = new Chart(ctx, {
       type: 'line',
       data: {
@@ -59,11 +76,11 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
           {
             label: 'Semester GPA',
             data: semesters.map((s) => s.gpa),
-            borderColor: '#4338CA',
-            backgroundColor: 'rgba(67, 56, 202, 0.08)',
+            borderColor: primaryLine,
+            backgroundColor: primaryFill,
             borderWidth: 2.5,
-            pointBackgroundColor: '#4338CA',
-            pointBorderColor: '#FFFFFF',
+            pointBackgroundColor: primaryLine,
+            pointBorderColor: pointBorder,
             pointBorderWidth: 2,
             pointRadius: 4.5,
             pointHoverRadius: 6,
@@ -73,12 +90,12 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
           {
             label: 'Cumulative CGPA',
             data: semesters.map((s) => s.cgpa),
-            borderColor: '#64748B',
+            borderColor: secondaryLine,
             backgroundColor: 'transparent',
             borderWidth: 2,
             borderDash: [5, 4],
-            pointBackgroundColor: '#64748B',
-            pointBorderColor: '#FFFFFF',
+            pointBackgroundColor: secondaryLine,
+            pointBorderColor: pointBorder,
             pointBorderWidth: 1.5,
             pointRadius: 3.5,
             pointHoverRadius: 5,
@@ -102,7 +119,7 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
               usePointStyle: true,
               boxWidth: 8,
               boxHeight: 8,
-              color: '#475569',
+              color: legendColor,
               font: {
                 family: "'DM Sans', sans-serif",
                 size: 12,
@@ -110,7 +127,7 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
             },
           },
           tooltip: {
-            backgroundColor: '#0F172A',
+            backgroundColor: tooltipBg,
             titleColor: '#F8FAFC',
             bodyColor: '#E2E8F0',
             padding: 10,
@@ -127,7 +144,7 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
               display: false,
             },
             ticks: {
-              color: '#64748B',
+              color: tickColor,
               font: {
                 family: "'JetBrains Mono', monospace",
                 size: 11,
@@ -138,11 +155,11 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
             min: 3.0,
             max: 4.0,
             grid: {
-              color: '#E2E8F0',
+              color: gridColor,
             },
             ticks: {
               stepSize: 0.2,
-              color: '#64748B',
+              color: tickColor,
               font: {
                 family: "'JetBrains Mono', monospace",
                 size: 11,
@@ -160,7 +177,7 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
         chartRef.current = null;
       }
     };
-  }, [semesters]);
+  }, [semesters, theme]);
 
   return (
     <div className="relative h-64 w-full" data-testid="gpa-trend-chart">
@@ -174,6 +191,7 @@ export const GpaTrendChart: React.FC<GpaTrendChartProps> = ({semesters}) => {
 
 interface CoursePerformanceChartProps {
   courses: Course[];
+  theme?: ThemeMode;
 }
 
 /**
@@ -182,6 +200,7 @@ interface CoursePerformanceChartProps {
  */
 export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
   courses,
+  theme = 'light',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const chartRef = useRef<Chart | null>(null);
@@ -197,7 +216,14 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isDark = theme === 'dark';
     const currentCourses = courses.filter((c) => c.semester === 'Current');
+    const highlightBar = isDark ? '#6366F1' : '#3730A3';
+    const secondaryBar = isDark ? '#4F46E5' : '#818CF8';
+    const xTickColor = isDark ? '#CBD5E1' : '#475569';
+    const yTickColor = isDark ? '#94A3B8' : '#64748B';
+    const gridColor = isDark ? '#1E293B' : '#E2E8F0';
+    const tooltipBg = isDark ? '#1E293B' : '#0F172A';
 
     chartRef.current = new Chart(ctx, {
       type: 'bar',
@@ -208,7 +234,7 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
             label: 'Current Score (%)',
             data: currentCourses.map((c) => c.currentScore),
             backgroundColor: currentCourses.map((c) =>
-              c.code === 'IMS566' ? '#3730A3' : '#818CF8'
+              c.code === 'IMS566' ? highlightBar : secondaryBar
             ),
             borderRadius: 5,
             barPercentage: 0.56,
@@ -223,7 +249,7 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
             display: false,
           },
           tooltip: {
-            backgroundColor: '#0F172A',
+            backgroundColor: tooltipBg,
             titleColor: '#F8FAFC',
             bodyColor: '#E2E8F0',
             padding: 10,
@@ -248,7 +274,7 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
               display: false,
             },
             ticks: {
-              color: '#475569',
+              color: xTickColor,
               font: {
                 family: "'JetBrains Mono', monospace",
                 size: 11,
@@ -259,11 +285,11 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
             min: 0,
             max: 100,
             grid: {
-              color: '#E2E8F0',
+              color: gridColor,
             },
             ticks: {
               stepSize: 20,
-              color: '#64748B',
+              color: yTickColor,
               font: {
                 family: "'JetBrains Mono', monospace",
                 size: 11,
@@ -281,7 +307,7 @@ export const CoursePerformanceChart: React.FC<CoursePerformanceChartProps> = ({
         chartRef.current = null;
       }
     };
-  }, [courses]);
+  }, [courses, theme]);
 
   return (
     <div className="relative h-64 w-full" data-testid="course-performance-chart">

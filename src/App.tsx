@@ -24,6 +24,12 @@ import {
   StudyResource,
 } from './types/academic';
 import {computeAcademicSummary} from './utils/academicLogic';
+import {
+  resolveInitialTheme,
+  THEME_STORAGE_KEY,
+  ThemeMode,
+  toggleThemeMode,
+} from './utils/theme';
 
 const STORAGE_KEYS = {
   accounts: 'scholaris_accounts_v1',
@@ -65,6 +71,14 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return resolveInitialTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
+    } catch {
+      return 'light';
+    }
+  });
+
   const [accounts, setAccounts] = useState<StudentAccount[]>(() =>
     loadFromStorage(STORAGE_KEYS.accounts, INITIAL_ACCOUNTS)
   );
@@ -90,6 +104,21 @@ export default function App() {
   );
 
   const [addAssessmentModalOpen, setAddAssessmentModalOpen] = useState(false);
+
+  // Sync light/dark class on <html> and persist user theme preference
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [theme]);
 
   // Persist accounts, active session, assessments, and resources in localStorage
   useEffect(() => {
@@ -160,6 +189,10 @@ export default function App() {
     window.location.hash = `#/${route}`;
   };
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => toggleThemeMode(prev));
+  };
+
   const handleLoginSuccess = (account: StudentAccount) => {
     setCurrentUser(account);
     navigate('dashboard');
@@ -214,6 +247,8 @@ export default function App() {
     return (
       <AuthPage
         accounts={accounts}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onLoginSuccess={handleLoginSuccess}
         onRegisterAccount={handleRegisterAccount}
       />
@@ -225,6 +260,8 @@ export default function App() {
       user={currentUser}
       activeRoute={activeRoute}
       pendingCount={summary.pendingAssessmentCount}
+      theme={theme}
+      onToggleTheme={handleToggleTheme}
       onNavigate={navigate}
       onSignOut={handleSignOut}
       onQuickAddAssessment={handleQuickAddAssessment}
@@ -237,6 +274,7 @@ export default function App() {
           courses={SEED_COURSES}
           assessments={assessments}
           resources={resources}
+          theme={theme}
           onNavigate={navigate}
           onToggleAssessmentStatus={handleToggleAssessmentStatus}
         />
