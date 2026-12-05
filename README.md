@@ -83,7 +83,7 @@ npm run dev
 Open `http://localhost:3000` in Google Chrome.
 
 ### Build & Deploy to GitHub Pages
-Because `vite.config.ts` uses `base: './'` and the app uses hash routing (`#/dashboard`), the compiled `dist/` folder works directly on GitHub Pages subpaths (`https://username.github.io/Scholaris/`):
+Because `vite.config.ts` uses `base: './'` and the app uses hash routing (`#/dashboard`), the compiled `dist/` folder works directly on GitHub Pages subpaths (`https://syahindanial1004.github.io/Scholaris/`):
 
 ```bash
 npm run build
